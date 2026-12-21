@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+/* The Android shell applies these tokens only inside its WebView. */
+html.mobile-app {
+  --color-blue-50: #edf4fc;
+  --color-blue-100: #dbe9f8;
+  --color-blue-200: #bdd3eb;
+  --color-blue-400: #4f8fdb;
+  --color-blue-500: #235b96;
+  --color-blue-600: #0f3a6b;
+  --color-blue-700: #0a2a4f;
+  --color-blue-800: #0a2a4f;
+  --color-blue-900: #0b1f3a;
+  --color-slate-50: #f5f8fc;
+  --color-slate-100: #edf2f8;
+  --color-slate-200: #d5deea;
+  --color-slate-300: #c5d1df;
+  --color-slate-500: #5b6b80;
+  --color-slate-600: #5b6b80;
+  --color-slate-700: #344a63;
+  --color-slate-800: #0b1f3a;
+  --color-slate-900: #0b1f3a;
+  --color-emerald-600: #3f9a2f;
+  --color-emerald-700: #307b24;
+  --color-red-600: #d64545;
+  --color-rose-600: #d64545;
+}
+html.mobile-app body { background: #f5f8fc; color: #0b1f3a; }
+html.mobile-app .clean-card { border-color: #d5deea; border-radius: 12px; }
+html.mobile-app .mobile-app-bar { background-color: #0f3a6b; border-color: #0f3a6b; }
+html.mobile-app .mobile-app-bar h1,
+html.mobile-app .mobile-app-bar > div:first-child > button { color: #fff; }
+html.mobile-app .mobile-primary-cta { background-color: #e2a929; color: #0a2a4f; }
+
+html.mobile-app.mobile-dark {
+  color-scheme: dark;
+  --color-blue-50: #192f4c;
+  --color-blue-100: #203b5d;
+  --color-blue-200: #345a83;
+  --color-blue-400: #6fa9eb;
+  --color-blue-500: #4f8fdb;
+  --color-blue-600: #4f8fdb;
+  --color-blue-700: #83b5ef;
+  --color-blue-800: #bed8f5;
+  --color-blue-900: #e8eef6;
+  --color-slate-50: #0a1626;
+  --color-slate-100: #12233b;
+  --color-slate-200: #22385a;
+  --color-slate-300: #365273;
+  --color-slate-400: #9fb0c6;
+  --color-slate-500: #9fb0c6;
+  --color-slate-600: #9fb0c6;
+  --color-slate-700: #c4d0df;
+  --color-slate-800: #e8eef6;
+  --color-slate-900: #e8eef6;
+  --color-emerald-600: #5dbb4b;
+  --color-emerald-700: #7ed16e;
+  --color-red-600: #f08080;
+  --color-rose-600: #f08080;
+}
+html.mobile-app.mobile-dark body { background: #0a1626; color: #e8eef6; }
+html.mobile-app.mobile-dark .bg-white,
+html.mobile-app.mobile-dark .clean-card { background-color: #12233b; }
+html.mobile-app.mobile-dark .clean-card { border-color: #22385a; }
+html.mobile-app.mobile-dark .mobile-app-bar { background-color: #4f8fdb; border-color: #4f8fdb; }
+html.mobile-app.mobile-dark .mobile-app-bar h1,
+html.mobile-app.mobile-dark .mobile-app-bar > div:first-child > button { color: #0a2a4f; }
+html.mobile-app.mobile-dark .mobile-primary-cta { background-color: #e2a929; color: #0a2a4f; }
+html.mobile-app.mobile-dark input,
+html.mobile-app.mobile-dark select,
+html.mobile-app.mobile-dark textarea { background-color: #12233b; color: #e8eef6; }
+html.mobile-app.mobile-dark .bg-blue-600.text-white,
+html.mobile-app.mobile-dark .bg-emerald-600.text-white { color: #0a2a4f; }
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #1e293b;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+}
+
+/* Hide scrollbars globally on scroll containers while maintaining smooth scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* Hide horizontal scrollbars across all table wrappers */
+div[class*="overflow-x-auto"]::-webkit-scrollbar {
+  display: none !important;
+  height: 0 !important;
+}
+div[class*="overflow-x-auto"] {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* Modern clean card utilities */
+.clean-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+}
+
+.clean-card-hover {
+  transition: all 0.2s ease-in-out;
+}
+.clean-card-hover:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  border-color: #cbd5e1;
+}
+
+@media (max-width: 1023px) {
+  .finance-shell {
+    --finance-nav-height: 64px;
+    min-height: 100dvh;
+    padding-bottom: calc(var(--finance-nav-height) + env(safe-area-inset-bottom, 0px));
+  }
+  .finance-shell > div.lg\:pl-64 {
+    min-height: calc(100dvh - var(--finance-nav-height) - env(safe-area-inset-bottom, 0px));
+  }
+  .finance-bottom {
+    position: fixed;
+    z-index: 30;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    min-height: var(--finance-nav-height);
+    padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
+    background: #fff;
+    border-top: 1px solid #dce5ef;
+    box-shadow: 0 -4px 20px #0d29470d;
+  }
+  .finance-destination {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 48px;
+    padding: 3px 1px;
+    border-radius: 12px;
+    color: #475569;
+    font-size: .6875rem;
+    font-weight: 600;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .finance-destination.is-active { color: #123b65; background: #e9f1fb; }
+  .finance-main { padding: clamp(12px, 4vw, 22px); }
+  .finance-main .clean-card { min-width: 0; }
+  .mobile-app-bar { min-height: 56px; height: auto; background: #0d2947; color: white; }
+  .mobile-app-bar h1, .mobile-app-bar > div:first-child > button { color: white; }
+  .mobile-app-bar > div:first-child > button,
+  .finance-header-menu summary {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .mobile-app-bar > div:first-child > button:hover { background: #ffffff20; color: white; }
+  .finance-header-menu summary::-webkit-details-marker { display: none; }
+  .finance-header-actions {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(15rem, calc(100vw - 2rem));
+    padding: 6px;
+    background: #fff;
+    color: #0d2947;
+    border: 1px solid #dce5ef;
+    border-radius: 14px;
+    box-shadow: 0 10px 28px #0d294726;
+  }
+  .finance-header-actions button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 10px;
+    width: 100%;
+    text-align: left;
+    border-radius: 8px;
+  }
+  .finance-header-actions button:hover { background: #e9f1fb; }
+  .finance-filter-bar { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; }
+  .finance-filter-bar button { flex: none; min-height: 44px; }
+  .finance-refresh { min-width: 44px; min-height: 44px; }
+  .finance-filter-bar button[aria-pressed="true"] { background: #123b65; color: #fff; }
+  .finance-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .finance-stats > button { padding: 12px; }
+  .finance-stats > button > p { font-size: clamp(1rem, 4vw, 1.375rem); overflow-wrap: anywhere; }
+  .finance-stats > button > p:last-child { font-size: .6875rem; gap: 5px; flex-wrap: wrap; }
+  .finance-stats .truncate { white-space: normal; }
+  .finance-main input:not([type="checkbox"], [type="radio"], [type="file"]),
+  .finance-main select, .finance-main textarea { min-height: 44px; font-size: 1rem; }
+  .finance-main .fixed.inset-0 > div:not(.fixed) { max-height: calc(100dvh - 2rem); min-width: 0; overflow-y: auto; }
+  .finance-dialog {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 2rem);
+    margin-block: 0;
+  }
+  .finance-dialog > div:first-child { flex-shrink: 0; gap: 8px; padding: 8px 12px; }
+  .finance-dialog-body { min-height: 0; padding: 14px; }
+  .finance-dialog-close {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .finance-main :is(button, input, select, textarea, a):focus-visible,
+  .finance-header-menu :focus-visible, .finance-bottom :focus-visible {
+    outline: 2px solid #3972b1;
+    outline-offset: 2px;
+  }
+  .finance-login { min-height: 100dvh; }
+  .finance-login input, .finance-login button { min-height: 44px; }
+  .finance-login input { font-size: 1rem; }
+  .finance-login input + button { top: 0; right: 0; width: 44px; display: grid; place-items: center; }
+}
+
+@media (max-width: 340px) {
+  .finance-stats { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finance-shell *, .finance-login * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

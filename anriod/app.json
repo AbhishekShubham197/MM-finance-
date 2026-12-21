@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "MM Finance Private Limited",
+    "slug": "mm-finance",
+    "version": "1.0.3",
+    "orientation": "default",
+    "icon": "./assets/mm-finance-icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "versionCode": 4,
+      "package": "com.mmfinance.accountmanagement",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFFFFF",
+          "image": "./assets/mm-finance-icon.png",
+          "imageWidth": 200
+        }
+      ],
+      "expo-sharing"
+    ]
+  }
+}
