@@ -58,18 +58,23 @@ export default function App() {
   async function handleWebMessage(event) {
     try {
       const payload = JSON.parse(event.nativeEvent.data);
-      if (payload?.type === 'DOWNLOAD_PDF' && payload.base64) {
-        const rawName = String(payload.filename || 'Receipt.pdf').replace(/[^a-zA-Z0-9._-]/g, '_');
-        const safeName = rawName.toLowerCase().endsWith('.pdf') ? rawName : `${rawName}.pdf`;
+      const isPdf = payload?.type === 'DOWNLOAD_PDF';
+      const isFile = payload?.type === 'DOWNLOAD_FILE';
+      if ((isPdf || isFile) && payload.base64) {
+        const defaultName = isPdf ? 'Receipt.pdf' : 'download';
+        const rawName = String(payload.filename || defaultName).replace(/[^a-zA-Z0-9._-]/g, '_');
+        const safeName = isPdf && !rawName.toLowerCase().endsWith('.pdf') ? `${rawName}.pdf` : rawName;
+        const mimeType = isPdf ? 'application/pdf' : (payload.mimeType || 'application/octet-stream');
         const file = new File(Paths.cache, safeName);
         file.create({ overwrite: true });
         file.write(payload.base64, { encoding: 'base64' });
         if (await Sharing.isAvailableAsync()) {
-          await Sharing.shareAsync(file.uri, {
-            mimeType: 'application/pdf',
+          const shareOptions = {
+            mimeType,
             dialogTitle: safeName,
-            UTI: 'com.adobe.pdf',
-          });
+            ...(isPdf ? { UTI: 'com.adobe.pdf' } : {}),
+          };
+          await Sharing.shareAsync(file.uri, shareOptions);
         }
       }
     } catch (_) {
@@ -107,6 +112,8 @@ export default function App() {
             }}
             onLoad={() => setLoading(false)}
             onMessage={handleWebMessage}
+            allowFileAccess={true}
+            onFileDownload={({ nativeEvent: { downloadUrl } }) => openExternal(downloadUrl)}
             onError={() => setError('Check your internet connection, then try again.')}
             onHttpError={({ nativeEvent: { statusCode, url } }) => {
               if (isInternal(url) && statusCode >= 400) {

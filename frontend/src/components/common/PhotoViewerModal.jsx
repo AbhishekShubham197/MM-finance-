@@ -54,6 +54,22 @@ const PhotoViewerModal = ({ isOpen, onClose, photos = [], initialIndex = 0 }) =>
     try {
       const response = await fetch(imgUrl);
       const blob = await response.blob();
+      if (typeof window !== 'undefined' && window.ReactNativeWebView) {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const base64 = String(reader.result || '').split(',')[1] || '';
+          window.ReactNativeWebView.postMessage(
+            JSON.stringify({
+              type: 'DOWNLOAD_FILE',
+              filename: imgName || 'photo.jpg',
+              mimeType: blob.type || 'image/jpeg',
+              base64,
+            })
+          );
+        };
+        reader.readAsDataURL(blob);
+        return;
+      }
       const blobUrl = window.URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = blobUrl;

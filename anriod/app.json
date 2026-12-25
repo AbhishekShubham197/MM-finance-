@@ -2,7 +2,7 @@
   "expo": {
     "name": "MM Finance Private Limited",
     "slug": "mm-finance",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "orientation": "default",
     "icon": "./assets/mm-finance-icon.png",
     "userInterfaceStyle": "automatic",
@@ -10,8 +10,11 @@
       "supportsTablet": true
     },
     "android": {
-      "versionCode": 4,
+      "versionCode": 5,
       "package": "com.mmfinance.accountmanagement",
+      "permissions": [
+        "android.permission.CAMERA"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/android-icon-foreground.png",

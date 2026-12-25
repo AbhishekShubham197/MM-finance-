@@ -57,6 +57,34 @@ const ReportsBackup = () => {
     fetchHistory();
   }, []);
 
+  const triggerBlobDownload = (data, filename, fallbackMime = 'application/octet-stream') => {
+    const blob = new Blob([data], { type: data?.type || fallbackMime });
+    if (typeof window !== 'undefined' && window.ReactNativeWebView) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const base64 = String(reader.result || '').split(',')[1] || '';
+        window.ReactNativeWebView.postMessage(
+          JSON.stringify({
+            type: 'DOWNLOAD_FILE',
+            filename,
+            mimeType: blob.type || fallbackMime,
+            base64,
+          })
+        );
+      };
+      reader.readAsDataURL(blob);
+      return;
+    }
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', filename);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(url);
+  };
+
   // Export Trigger
   const handleExport = async (type, format) => {
     try {
@@ -65,13 +93,8 @@ const ReportsBackup = () => {
         responseType: 'blob',
       });
 
-      const url = window.URL.createObjectURL(new Blob([response.data]));
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', `${type}_${new Date().toISOString().split('T')[0]}.${format}`);
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
+      const filename = `${type}_${new Date().toISOString().split('T')[0]}.${format}`;
+      triggerBlobDownload(response.data, filename);
 
       fetchHistory();
     } catch (err) {
@@ -87,13 +110,8 @@ const ReportsBackup = () => {
         responseType: 'blob',
       });
 
-      const url = window.URL.createObjectURL(new Blob([response.data]));
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', `system_full_backup_${new Date().toISOString().split('T')[0]}.${format}`);
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
+      const filename = `system_full_backup_${new Date().toISOString().split('T')[0]}.${format}`;
+      triggerBlobDownload(response.data, filename);
 
       fetchHistory();
     } catch (err) {
@@ -108,13 +126,7 @@ const ReportsBackup = () => {
         params: { type: importType, format },
         responseType: 'blob',
       });
-      const url = window.URL.createObjectURL(new Blob([response.data]));
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', `demo_${importType}_template.${format}`);
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
+      triggerBlobDownload(response.data, `demo_${importType}_template.${format}`);
     } catch (err) {
       alert('Failed to download demo template.');
     }
